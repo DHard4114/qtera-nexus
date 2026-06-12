@@ -1,0 +1,1026 @@
+basePath: /api/v1
+definitions:
+  internal_analytics.Activity:
+    properties:
+      action:
+        type: string
+      created_at:
+        type: string
+      entity_type:
+        type: string
+      id:
+        type: string
+      user_name:
+        type: string
+    type: object
+  internal_analytics.DashboardStats:
+    properties:
+      completion_rate:
+        type: number
+      overdue_tasks:
+        type: integer
+      recent_activity:
+        items:
+          $ref: '#/definitions/internal_analytics.Activity'
+        type: array
+      tasks_due_today:
+        type: integer
+      total_projects:
+        type: integer
+      total_tasks:
+        type: integer
+    type: object
+  internal_auth.AuthResponse:
+    properties:
+      token:
+        type: string
+      user:
+        $ref: '#/definitions/qtera-taskflow_be_internal_models.User'
+    type: object
+  internal_auth.ChangePasswordRequest:
+    properties:
+      current_password:
+        type: string
+      new_password:
+        minLength: 8
+        type: string
+    required:
+    - current_password
+    - new_password
+    type: object
+  internal_auth.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  internal_auth.ProfileRequest:
+    properties:
+      bio:
+        type: string
+      job_title:
+        type: string
+      name:
+        minLength: 2
+        type: string
+    required:
+    - name
+    type: object
+  internal_auth.RegisterRequest:
+    properties:
+      email:
+        type: string
+      name:
+        minLength: 2
+        type: string
+      password:
+        minLength: 8
+        type: string
+    required:
+    - email
+    - name
+    - password
+    type: object
+  internal_models.Project:
+    properties:
+      created_at:
+        type: string
+      deleted_at:
+        type: string
+      description:
+        type: string
+      due_date:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      owner_id:
+        type: string
+      status:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  internal_models.Task:
+    properties:
+      assignee_id:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: string
+      deleted_at:
+        type: string
+      description:
+        type: string
+      due_date:
+        type: string
+      id:
+        type: string
+      position:
+        type: integer
+      priority:
+        type: string
+      project_id:
+        type: string
+      project_name:
+        type: string
+      status:
+        type: string
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  internal_models.User:
+    properties:
+      bio:
+        type: string
+      created_at:
+        type: string
+      deleted_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      job_title:
+        type: string
+      name:
+        type: string
+      role:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  internal_projects.CreateProjectRequest:
+    properties:
+      description:
+        type: string
+      due_date:
+        type: string
+      name:
+        type: string
+      status:
+        type: string
+    required:
+    - name
+    type: object
+  internal_projects.UpdateProjectRequest:
+    properties:
+      description:
+        type: string
+      due_date:
+        type: string
+      name:
+        type: string
+      status:
+        type: string
+    required:
+    - name
+    type: object
+  internal_tasks.CreateTaskRequest:
+    properties:
+      assignee_id:
+        type: string
+      description:
+        type: string
+      due_date:
+        type: string
+      position:
+        type: integer
+      priority:
+        type: string
+      project_id:
+        type: string
+      status:
+        type: string
+      title:
+        type: string
+    required:
+    - title
+    type: object
+  internal_tasks.Summary:
+    properties:
+      done:
+        type: integer
+      in_progress:
+        type: integer
+      overdue:
+        type: integer
+      review:
+        type: integer
+      todo:
+        type: integer
+    type: object
+  internal_tasks.UpdateTaskRequest:
+    properties:
+      assignee_id:
+        type: string
+      description:
+        type: string
+      due_date:
+        type: string
+      position:
+        type: integer
+      priority:
+        type: string
+      project_id:
+        type: string
+      status:
+        type: string
+      title:
+        type: string
+    required:
+    - title
+    type: object
+  internal_users.UserResponse:
+    properties:
+      bio:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      job_title:
+        type: string
+      name:
+        type: string
+      role:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  qtera-taskflow_be_internal_models.User:
+    properties:
+      bio:
+        type: string
+      created_at:
+        type: string
+      deleted_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      job_title:
+        type: string
+      name:
+        type: string
+      role:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  qtera-taskflow_be_pkg_response.Envelope:
+    properties:
+      data: {}
+      errors: {}
+      message:
+        type: string
+      meta:
+        $ref: '#/definitions/qtera-taskflow_be_pkg_response.Meta'
+      success:
+        type: boolean
+    type: object
+  qtera-taskflow_be_pkg_response.Meta:
+    properties:
+      limit:
+        type: integer
+      page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@qtera.com
+    name: API Support
+    url: https://t.me/yourtelegram
+  description: REST API untuk manajemen proyek dan tugas.
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: https://example.com/terms
+  title: Qtera Taskflow API
+  version: "1.0"
+paths:
+  /analytics/stats:
+    get:
+      description: Mengembalikan data statistik untuk dashboard (total proyek, tugas,
+        due today, overdue, completion rate, aktivitas terbaru)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_analytics.DashboardStats'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+      security:
+      - BearerAuth: []
+      summary: Statistik dashboard
+      tags:
+      - Analytics
+  /auth/change-password:
+    post:
+      consumes:
+      - application/json
+      description: Mengganti password user yang sedang login
+      parameters:
+      - description: Password lama dan baru
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_auth.ChangePasswordRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+            - properties:
+                data:
+                  additionalProperties:
+                    type: string
+                  type: object
+              type: object
+        "400":
+          description: Validation error or wrong password
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+      security:
+      - BearerAuth: []
+      summary: Ganti password
+      tags:
+      - Authentication
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Autentikasi user dan mengembalikan JWT token
+      parameters:
+      - description: Kredensial login
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_auth.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_auth.AuthResponse'
+              type: object
+        "400":
+          description: Validation error
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+        "401":
+          description: Invalid email or password
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+      summary: Login user
+      tags:
+      - Authentication
+  /auth/me:
+    get:
+      description: Mengambil data user berdasarkan token JWT
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_models.User'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+      security:
+      - BearerAuth: []
+      summary: Profil user saat ini
+      tags:
+      - Authentication
+  /auth/profile:
+    put:
+      consumes:
+      - application/json
+      description: Mengubah nama, job title, dan bio
+      parameters:
+      - description: Data profil baru
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_auth.ProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_models.User'
+              type: object
+        "400":
+          description: Validation error
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+      security:
+      - BearerAuth: []
+      summary: Update profil user
+      tags:
+      - Authentication
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Membuat akun baru dengan name, email, dan password
+      parameters:
+      - description: Data registrasi
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_auth.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_auth.AuthResponse'
+              type: object
+        "400":
+          description: Validation error
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+        "409":
+          description: Email already registered
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+      summary: Registrasi user baru
+      tags:
+      - Authentication
+  /projects:
+    get:
+      description: Mendapatkan daftar proyek dengan filter dan pagination
+      parameters:
+      - default: 1
+        description: Nomor halaman
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Jumlah per halaman
+        in: query
+        name: limit
+        type: integer
+      - default: created_at
+        description: Urutkan (created_at, title, status)
+        in: query
+        name: sort_by
+        type: string
+      - default: desc
+        description: asc/desc
+        in: query
+        name: sort_dir
+        type: string
+      - description: Cari berdasarkan judul
+        in: query
+        name: search
+        type: string
+      - description: Filter status (planning, active, paused, done)
+        in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/internal_models.Project'
+                  type: array
+                meta:
+                  $ref: '#/definitions/qtera-taskflow_be_pkg_response.Meta'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+      security:
+      - BearerAuth: []
+      summary: Daftar proyek
+      tags:
+      - Projects
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Data proyek baru
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_projects.CreateProjectRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_models.Project'
+              type: object
+        "400":
+          description: Validation error
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+      security:
+      - BearerAuth: []
+      summary: Buat proyek baru
+      tags:
+      - Projects
+  /projects/{id}:
+    delete:
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+      security:
+      - BearerAuth: []
+      summary: Hapus proyek (soft delete)
+      tags:
+      - Projects
+    get:
+      parameters:
+      - description: Project ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_models.Project'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+        "404":
+          description: Project not found
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+      security:
+      - BearerAuth: []
+      summary: Detail proyek
+      tags:
+      - Projects
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Data yang akan diupdate
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_projects.UpdateProjectRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_models.Project'
+              type: object
+        "400":
+          description: Validation error
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+        "403":
+          description: Forbidden (bukan owner)
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+        "404":
+          description: Project not found
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+      security:
+      - BearerAuth: []
+      summary: Update proyek
+      tags:
+      - Projects
+  /tasks:
+    get:
+      description: Mendapatkan daftar tugas dengan berbagai filter dan pagination
+      parameters:
+      - default: 1
+        description: Page
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Limit
+        in: query
+        name: limit
+        type: integer
+      - default: created_at
+        description: Sort by (created_at, due_date, priority, status)
+        in: query
+        name: sort_by
+        type: string
+      - default: desc
+        description: asc/desc
+        in: query
+        name: sort_dir
+        type: string
+      - description: Cari judul
+        in: query
+        name: search
+        type: string
+      - description: Filter status (todo, in_progress, review, done)
+        in: query
+        name: status
+        type: string
+      - description: Filter priority (low, medium, high)
+        in: query
+        name: priority
+        type: string
+      - description: Filter berdasarkan project ID
+        in: query
+        name: project_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/internal_models.Task'
+                  type: array
+                meta:
+                  $ref: '#/definitions/qtera-taskflow_be_pkg_response.Meta'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+      security:
+      - BearerAuth: []
+      summary: Daftar tugas
+      tags:
+      - Tasks
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Data tugas
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_tasks.CreateTaskRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_models.Task'
+              type: object
+        "400":
+          description: Validation error
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+      security:
+      - BearerAuth: []
+      summary: Buat tugas baru
+      tags:
+      - Tasks
+  /tasks/{id}:
+    delete:
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+        "404":
+          description: Task not found
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+      security:
+      - BearerAuth: []
+      summary: Hapus tugas (soft delete)
+      tags:
+      - Tasks
+    get:
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_models.Task'
+              type: object
+        "404":
+          description: Task not found
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+      security:
+      - BearerAuth: []
+      summary: Detail tugas
+      tags:
+      - Tasks
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Data update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_tasks.UpdateTaskRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_models.Task'
+              type: object
+        "400":
+          description: Validation error
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+        "403":
+          description: Forbidden (bukan creator/assignee)
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+        "404":
+          description: Task not found
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+      security:
+      - BearerAuth: []
+      summary: Update tugas
+      tags:
+      - Tasks
+  /tasks/summary:
+    get:
+      description: Mengembalikan hitungan tugas untuk status todo, in_progress, review,
+        done, overdue
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_tasks.Summary'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Ringkasan jumlah tugas per status
+      tags:
+      - Tasks
+  /users:
+    get:
+      description: Mendapatkan daftar user dengan pagination dan pencarian
+      parameters:
+      - default: 1
+        description: Page
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Limit
+        in: query
+        name: limit
+        type: integer
+      - description: Cari berdasarkan nama atau email
+        in: query
+        name: search
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/internal_users.UserResponse'
+                  type: array
+                meta:
+                  $ref: '#/definitions/qtera-taskflow_be_pkg_response.Meta'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+        "403":
+          description: Forbidden (admin only)
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+      security:
+      - BearerAuth: []
+      summary: Daftar semua user (hanya admin)
+      tags:
+      - Users
+  /users/{id}:
+    get:
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_users.UserResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+        "404":
+          description: User not found
+          schema:
+            $ref: '#/definitions/qtera-taskflow_be_pkg_response.Envelope'
+      security:
+      - BearerAuth: []
+      summary: Detail user (hanya admin)
+      tags:
+      - Users
+securityDefinitions:
+  BearerAuth:
+    description: Masukkan token JWT dengan format "Bearer {token}"
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

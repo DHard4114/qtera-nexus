@@ -1,0 +1,63 @@
+# ===============================
+# Root .gitignore for Qtera Nexus
+# ===============================
+
+# --- Backend (Go) ---
+be/server
+be/__debug_bin
+be/*.exe
+be/*.exe~
+be/*.dll
+be/*.so
+be/*.dylib
+be/*.test
+be/*.out
+be/vendor/
+be/go.work
+be/go.work.sum
+be/.idea/
+be/.vscode/
+be/*.swp
+be/*.swo
+be/*.user
+be/.env
+be/.env.local
+be/.env.*.local
+be/logs/
+be/*.log
+be/.DS_Store
+be/Thumbs.db
+
+# --- Frontend (Vue) ---
+fe/node_modules/
+fe/dist/
+fe/.vite/
+fe/.cache/
+fe/*.local
+fe/.env
+fe/.env.*.local
+fe/npm-debug.log*
+fe/yarn-debug.log*
+fe/yarn-error.log*
+fe/pnpm-debug.log*
+fe/.idea/
+fe/.vscode/
+fe/*.suo
+fe/*.ntvs*
+fe/*.njsproj
+fe/*.sln
+fe/*.sw?
+fe/.DS_Store
+fe/Thumbs.db
+
+# --- Root level ---
+.vscode/
+.idea/
+*.swp
+*.swo
+.env
+.env.local
+.DS_Store
+Thumbs.db
+/data/
+/tmp/
