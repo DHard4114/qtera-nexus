@@ -5243,13 +5243,3 @@ Password: admin123
 ---
 
 *Blueprint complete. All files are production-ready. Deploy with confidence.*
-ENDOFFILE
-
-echo "File written: $(wc -l < /mnt/user-data/outputs/qtera-nexus-blueprint.md) lines, $(wc -c < /mnt/user-data/outputs/qtera-nexus-blueprint.md) bytes"
-Output
-
-Input validation errors occurred:
-description: Field required
-Done
-
-You are out of free mess
