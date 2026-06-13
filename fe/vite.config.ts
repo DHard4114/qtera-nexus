@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [vue(), tailwindcss()],
+  plugins: [tailwindcss(), vue()],
   resolve: {
     /* KUNCI PERBAIKAN: Beri tahu Vite agar mengarahkan '@' ke folder 'src' */
     alias: {

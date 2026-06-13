@@ -1,101 +1,99 @@
 <template>
-  <div class="space-y-5">
-    <!-- Header -->
-    <div class="flex items-center justify-between">
-      <div>
-        <h2 class="text-xl font-bold text-neutral-900">Projects</h2>
-        <p class="text-sm text-neutral-500 mt-0.5">{{ store.total }} total</p>
-      </div>
-      <NxButton @click="openCreate">+ New Project</NxButton>
-    </div>
-
-    <!-- Filters -->
-    <div class="nx-card p-3 flex flex-wrap gap-3">
-      <NxInput v-model="filters.search" placeholder="Search projects…" class="w-64">
-        <template #icon-left>🔍</template>
-      </NxInput>
-      <select v-model="filters.status" class="nx-input w-40">
-        <option value="">All Status</option>
-        <option v-for="s in STATUSES" :key="s.value" :value="s.value">{{ s.label }}</option>
-      </select>
-    </div>
-
-    <!-- Table -->
-    <div class="nx-card">
-      <NxDataTable
-        :columns="columns"
-        :rows="(store.projects as unknown as Record<string, unknown>[])"
-        :loading="store.loading"
-        empty-icon="◈"
-        empty-title="No projects yet"
-        empty-description="Create your first project to start organising tasks."
-        row-clickable
-        @row-click="r => router.push(`/projects/${r.id}`)"
-      >
-        <template #color="{ value }">
-          <span class="inline-block w-3 h-3 rounded-full" :style="{ background: String(value) }" />
-        </template>
-        <template #status="{ value }">
-          <NxBadge :status="String(value)">{{ String(value).replace('_', ' ') }}</NxBadge>
-        </template>
-        <template #task_count="{ value }">
-          <span class="text-neutral-500 text-xs">{{ value }} tasks</span>
-        </template>
-        <template #created_at="{ value }">
-          <span class="text-neutral-400 text-xs">{{ formatDate(String(value)) }}</span>
-        </template>
-        <template #actions="{ row }">
-          <div class="flex gap-1.5" @click.stop>
-            <NxButton variant="ghost" size="sm" @click="openEdit(row as unknown as Project)">Edit</NxButton>
-            <NxButton variant="ghost" size="sm" @click="openDelete(row as unknown as Project)">Delete</NxButton>
-          </div>
-        </template>
-      </NxDataTable>
-      <div class="px-5 py-3 border-t border-neutral-100">
-        <NxPagination
-          :current-page="page"
-          :total-pages="totalPages"
-          :total="store.total"
-          :limit="limit"
-          @change="goTo"
-        />
-      </div>
-    </div>
-  </div>
-
-  <!-- Create / Edit modal -->
-  <NxModal v-model="modal.isOpen.value" :title="editTarget ? 'Edit Project' : 'New Project'">
-    <div class="space-y-4">
-      <NxInput v-model="form.title"       label="Title *"       placeholder="Project name"        :error="formErrors.title" />
-      <div>
-        <label class="block text-sm font-medium text-neutral-700 mb-1.5">Description</label>
-        <textarea v-model="form.description" rows="3" class="nx-input resize-none" placeholder="What is this project about?" />
-      </div>
-      <div class="grid grid-cols-2 gap-3">
+  <div> <div class="space-y-5">
+      <div class="flex items-center justify-between">
         <div>
-          <label class="block text-sm font-medium text-neutral-700 mb-1.5">Status</label>
-          <select v-model="form.status" class="nx-input">
-            <option v-for="s in STATUSES" :key="s.value" :value="s.value">{{ s.label }}</option>
-          </select>
+          <h2 class="text-xl font-bold text-neutral-900">Projects</h2>
+          <p class="text-sm text-neutral-500 mt-0.5">{{ store.total }} total</p>
         </div>
-        <NxInput v-model="form.color" label="Accent colour" type="color" />
+        <NxButton @click="openCreate">+ New Project</NxButton>
+      </div>
+
+      <div class="nx-card p-3 flex flex-wrap gap-3">
+        <NxInput v-model="filters.search" placeholder="Search projects…" class="w-64">
+          <template #icon-left>🔍</template>
+        </NxInput>
+        <select v-model="filters.status" class="nx-input w-40">
+          <option value="">All Status</option>
+          <option v-for="s in STATUSES" :key="s.value" :value="s.value">{{ s.label }}</option>
+        </select>
+      </div>
+
+      <div class="nx-card">
+        <NxDataTable
+          :columns="columns"
+          :rows="(store.projects as unknown as Record<string, unknown>[])"
+          :loading="store.loading"
+          empty-icon="◈"
+          empty-title="No projects yet"
+          empty-description="Create your first project to start organising tasks."
+          row-clickable
+          @row-click="r => router.push(`/projects/${r.id}`)"
+        >
+          <template #color="{ value }">
+            <span class="inline-block w-3 h-3 rounded-full" :style="{ background: String(value) }" />
+          </template>
+          <template #status="{ value }">
+            <NxBadge :status="String(value)">{{ String(value).replace('_', ' ') }}</NxBadge>
+          </template>
+          <template #task_count="{ value }">
+            <span class="text-neutral-500 text-xs">{{ value }} tasks</span>
+          </template>
+          <template #created_at="{ value }">
+            <span class="text-neutral-400 text-xs">{{ formatDate(String(value)) }}</span>
+          </template>
+          <template #actions="{ row }">
+            <div class="flex gap-1.5" @click.stop>
+              <NxButton variant="ghost" size="sm" @click="openEdit(row as unknown as Project)">Edit</NxButton>
+              <NxButton variant="ghost" size="sm" @click="openDelete(row as unknown as Project)">Delete</NxButton>
+            </div>
+          </template>
+        </NxDataTable>
+        <div class="px-5 py-3 border-t border-neutral-100">
+          <NxPagination
+            :current-page="page"
+            :total-pages="totalPages"
+            :total="store.total"
+            :limit="limit"
+            @change="goTo"
+          />
+        </div>
       </div>
     </div>
-    <template #footer>
-      <NxButton variant="outline" @click="closeModal">Cancel</NxButton>
-      <NxButton :loading="submitting" @click="handleSubmit">
-        {{ editTarget ? 'Update' : 'Create' }}
-      </NxButton>
-    </template>
-  </NxModal>
 
-  <NxConfirmDialog
-    v-model="deleteDialog.isOpen.value"
-    title="Delete Project"
-    :message="`Delete '${deleteTarget?.title}'? All associated tasks will be unlinked.`"
-    :loading="deleting"
-    @confirm="handleDelete"
-  />
+    <NxModal v-model="modal.isOpen.value" :title="editTarget ? 'Edit Project' : 'New Project'">
+      <div class="space-y-4">
+        <NxInput v-model="form.title"       label="Title *"       placeholder="Project name"        :error="formErrors.title" />
+        <div>
+          <label class="block text-sm font-medium text-neutral-700 mb-1.5">Description</label>
+          <textarea v-model="form.description" rows="3" class="nx-input resize-none" placeholder="What is this project about?" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-medium text-neutral-700 mb-1.5">Status</label>
+            <select v-model="form.status" class="nx-input">
+              <option v-for="s in STATUSES" :key="s.value" :value="s.value">{{ s.label }}</option>
+            </select>
+          </div>
+          <NxInput v-model="form.color" label="Accent colour" type="color" />
+        </div>
+      </div>
+      <template #footer>
+        <NxButton variant="outline" @click="closeModal">Cancel</NxButton>
+        <NxButton :loading="submitting" @click="handleSubmit">
+          {{ editTarget ? 'Update' : 'Create' }}
+        </NxButton>
+      </template>
+    </NxModal>
+
+    <NxConfirmDialog
+      v-model="deleteDialog.isOpen.value"
+      title="Delete Project"
+      :message="`Delete '${deleteTarget?.title}'? All associated tasks will be unlinked.`"
+      :loading="deleting"
+      @confirm="handleDelete"
+    />
+
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -159,6 +157,7 @@ function load() {
 watch([() => dSearch.value, () => filters.status, page], load)
 onMounted(load)
 
+// Fungsi sisanya tetap aman seperti bawaan kodinganmu...
 function openCreate() {
   editTarget.value = null
   Object.assign(form, { title: '', description: '', status: 'active', color: '#3d62f5' })
@@ -174,7 +173,6 @@ function openEdit(p: Project) {
 }
 
 function openDelete(p: Project) { deleteTarget.value = p; deleteDialog.open() }
-
 function closeModal() { modal.close(); editTarget.value = null }
 
 async function handleSubmit() {

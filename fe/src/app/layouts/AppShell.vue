@@ -15,12 +15,12 @@
 
       <!-- Main -->
       <main class="flex-1 overflow-y-auto">
-        <div class="max-w-screen-xl mx-auto px-6 py-6">
+        <div class="max-w-7xl mx-auto px-6 py-6">
           <router-view v-slot="{ Component }">
-            <transition name="page" mode="out-in">
-              <component :is="Component" :key="route.path" />
-            </transition>
-          </router-view>
+  <transition name="page" mode="out-in">
+    <component :is="Component" />
+  </transition>
+</router-view>
         </div>
       </main>
     </div>

@@ -1,102 +1,104 @@
 <template>
-  <div class="space-y-5">
-    <div class="flex items-center justify-between">
-      <div>
-        <h2 class="text-xl font-bold text-neutral-900">Tasks</h2>
-        <p class="text-sm text-neutral-500 mt-0.5">{{ store.total }} total</p>
+  <div> <div class="space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-neutral-900">Tasks</h2>
+          <p class="text-sm text-neutral-500 mt-0.5">{{ store.total }} total</p>
+        </div>
+        <NxButton @click="openCreate">+ New Task</NxButton>
       </div>
-      <NxButton @click="openCreate">+ New Task</NxButton>
+
+      <div class="nx-card p-3 flex flex-wrap gap-3">
+        <NxInput v-model="filters.search" placeholder="Search tasks…" class="w-64">
+          <template #icon-left>🔍</template>
+        </NxInput>
+        <select v-model="filters.status" class="nx-input w-36">
+          <option value="">All Status</option>
+          <option v-for="s in STATUSES"    :key="s.value" :value="s.value">{{ s.label }}</option>
+        </select>
+        <select v-model="filters.priority" class="nx-input w-32">
+          <option value="">All Priority</option>
+          <option v-for="p in PRIORITIES" :key="p.value" :value="p.value">{{ p.label }}</option>
+        </select>
+      </div>
+
+      <div class="nx-card">
+        <NxDataTable
+          :columns="columns"
+          :rows="(store.tasks as unknown as Record<string, unknown>[])"
+          :loading="store.loading"
+          empty-icon="✓"
+          empty-title="No tasks yet"
+          empty-description="Create your first task to get started."
+        >
+          <template #status="{ value }">
+            <NxBadge :status="String(value)" dot>{{ String(value).replace('_', ' ') }}</NxBadge>
+          </template>
+          <template #priority="{ value }">
+            <NxBadge :status="String(value)">{{ value }}</NxBadge>
+          </template>
+          <template #due_date="{ value }">
+            <span class="text-xs text-neutral-400">{{ value ? formatShortDate(String(value)) : '—' }}</span>
+          </template>
+          <template #actions="{ row }">
+            <div class="flex gap-1.5" @click.stop>
+              <NxButton variant="ghost" size="sm" @click="openEdit(row as unknown as Task)">Edit</NxButton>
+              <NxButton variant="ghost" size="sm" @click="openDelete(row as unknown as Task)">Delete</NxButton>
+            </div>
+          </template>
+        </NxDataTable>
+        <div class="px-5 py-3 border-t border-neutral-100">
+          <NxPagination
+            :current-page="page"
+            :total-pages="totalPages"
+            :total="store.total"
+            :limit="limit"
+            @change="goTo"
+          />
+        </div>
+      </div>
     </div>
 
-    <div class="nx-card p-3 flex flex-wrap gap-3">
-      <NxInput v-model="filters.search" placeholder="Search tasks…" class="w-64">
-        <template #icon-left>🔍</template>
-      </NxInput>
-      <select v-model="filters.status" class="nx-input w-36">
-        <option value="">All Status</option>
-        <option v-for="s in STATUSES"    :key="s.value" :value="s.value">{{ s.label }}</option>
-      </select>
-      <select v-model="filters.priority" class="nx-input w-32">
-        <option value="">All Priority</option>
-        <option v-for="p in PRIORITIES" :key="p.value" :value="p.value">{{ p.label }}</option>
-      </select>
-    </div>
-
-    <div class="nx-card">
-      <NxDataTable
-        :columns="columns"
-        :rows="(store.tasks as unknown as Record<string, unknown>[])"
-        :loading="store.loading"
-        empty-icon="✓"
-        empty-title="No tasks yet"
-        empty-description="Create your first task to get started."
-      >
-        <template #status="{ value }">
-          <NxBadge :status="String(value)" dot>{{ String(value).replace('_', ' ') }}</NxBadge>
-        </template>
-        <template #priority="{ value }">
-          <NxBadge :status="String(value)">{{ value }}</NxBadge>
-        </template>
-        <template #due_date="{ value }">
-          <span class="text-xs text-neutral-400">{{ value ? formatShortDate(String(value)) : '—' }}</span>
-        </template>
-        <template #actions="{ row }">
-          <div class="flex gap-1.5" @click.stop>
-            <NxButton variant="ghost" size="sm" @click="openEdit(row as unknown as Task)">Edit</NxButton>
-            <NxButton variant="ghost" size="sm" @click="openDelete(row as unknown as Task)">Delete</NxButton>
+    <NxModal v-model="modal.isOpen.value" :title="editTarget ? 'Edit Task' : 'New Task'">
+      <div class="space-y-4">
+        <NxInput v-model="form.title" label="Title *" placeholder="What needs to be done?" :error="formErrors.title" />
+        <div>
+          <label class="block text-sm font-medium text-neutral-700 mb-1.5">Description</label>
+          <textarea v-model="form.description" rows="3" class="nx-input resize-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-medium text-neutral-700 mb-1.5">Status</label>
+            <select v-model="form.status" class="nx-input">
+              <option v-for="s in STATUSES" :key="s.value" :value="s.value">{{ s.label }}</option>
+            </select>
           </div>
-        </template>
-      </NxDataTable>
-      <div class="px-5 py-3 border-t border-neutral-100">
-        <NxPagination
-          :current-page="page"
-          :total-pages="totalPages"
-          :total="store.total"
-          :limit="limit"
-          @change="goTo"
-        />
+          <div>
+            <label class="block text-sm font-medium text-neutral-700 mb-1.5">Priority</label>
+            <select v-model="form.priority" class="nx-input">
+              <option v-for="p in PRIORITIES" :key="p.value" :value="p.value">{{ p.label }}</option>
+            </select>
+          </div>
+        </div>
+        <NxInput v-model="form.due_date" label="Due Date" type="date" />
       </div>
-    </div>
+      <template #footer>
+        <NxButton variant="outline" @click="closeModal">Cancel</NxButton>
+        <NxButton :loading="submitting" @click="handleSubmit">
+          {{ editTarget ? 'Update' : 'Create' }}
+        </NxButton>
+      </template>
+    </NxModal>
+
+    <NxConfirmDialog
+      v-model="deleteDialog.isOpen.value"
+      title="Delete Task"
+      :message="`Delete '${deleteTarget?.title}'?`"
+      :loading="deleting"
+      @confirm="handleDelete"
+    />
+
   </div>
-
-  <NxModal v-model="modal.isOpen.value" :title="editTarget ? 'Edit Task' : 'New Task'">
-    <div class="space-y-4">
-      <NxInput v-model="form.title" label="Title *" placeholder="What needs to be done?" :error="formErrors.title" />
-      <div>
-        <label class="block text-sm font-medium text-neutral-700 mb-1.5">Description</label>
-        <textarea v-model="form.description" rows="3" class="nx-input resize-none" />
-      </div>
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label class="block text-sm font-medium text-neutral-700 mb-1.5">Status</label>
-          <select v-model="form.status" class="nx-input">
-            <option v-for="s in STATUSES" :key="s.value" :value="s.value">{{ s.label }}</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-neutral-700 mb-1.5">Priority</label>
-          <select v-model="form.priority" class="nx-input">
-            <option v-for="p in PRIORITIES" :key="p.value" :value="p.value">{{ p.label }}</option>
-          </select>
-        </div>
-      </div>
-      <NxInput v-model="form.due_date" label="Due Date" type="date" />
-    </div>
-    <template #footer>
-      <NxButton variant="outline" @click="closeModal">Cancel</NxButton>
-      <NxButton :loading="submitting" @click="handleSubmit">
-        {{ editTarget ? 'Update' : 'Create' }}
-      </NxButton>
-    </template>
-  </NxModal>
-
-  <NxConfirmDialog
-    v-model="deleteDialog.isOpen.value"
-    title="Delete Task"
-    :message="`Delete '${deleteTarget?.title}'?`"
-    :loading="deleting"
-    @confirm="handleDelete"
-  />
 </template>
 
 <script setup lang="ts">
